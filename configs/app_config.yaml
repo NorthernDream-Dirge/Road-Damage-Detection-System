@@ -1,0 +1,121 @@
+# SmartRoad AI 智慧交通路面缺陷智能巡检与分析平台 - 核心配置
+
+app:
+  name: "SmartRoad AI"
+  subtitle: "智慧交通路面缺陷智能巡检与分析平台"
+  version: "2.0.0"
+  author: "智慧交通课程设计项目组"
+
+paths:
+  model_weights: "models/YOLOv8_Small_RDD_China.pt"
+  # 模型为本地重训（RDD2022 中国数据微调），无需远程下载；如需远程分发可在此填写 URL
+  model_url: ""
+  model_expected_size: 22523118
+  outputs_dir: "outputs"
+  outputs_images_dir: "outputs/images"
+  outputs_videos_dir: "outputs/videos"
+  outputs_reports_dir: "outputs/reports"
+  history_json: "outputs/history.json"
+  resource_dir: "resource"
+
+# 可切换的检测模型清单（巡检页顶部切换）
+models:
+  - key: "china"
+    name: "中国路面模型"
+    code: "RDD2022 · China"
+    weights: "models/YOLOv8_Small_RDD_China.pt"
+    description: "RDD2022 中国数据重训，适配中国公路/城市路面"
+  - key: "japan_india"
+    name: "日本/印度路面模型"
+    code: "RDD2022 · Japan & India"
+    weights: "models/YOLOv8_Small_RDD_JapanIndia.pt"
+    description: "原始预训练模型，适配日本/印度路面场景"
+
+inference:
+  imgsz: 640
+  default_conf: 0.45
+  default_iou: 0.45
+  min_conf: 0.05
+  max_conf: 1.0
+  min_iou: 0.1
+  max_iou: 0.95
+  step: 0.05
+
+# 病害类别定义（保留原始索引顺序，统一展示为 中文名称 (英文编号)）
+classes:
+  0:
+    code: "D00"
+    en_name: "Longitudinal Crack"
+    zh_name: "纵向裂缝"
+    display_name: "纵向裂缝 (D00)"
+    color: "#4285F4"
+    weight: 1.0
+    description: "沿道路行车方向延伸的线状裂缝，常见于轮迹带或施工接缝处。"
+    maintenance: "建议常规灌缝密封处理，防止雨水渗入基层。"
+  1:
+    code: "D10"
+    en_name: "Transverse Crack"
+    zh_name: "横向裂缝"
+    display_name: "横向裂缝 (D10)"
+    color: "#9B72CB"
+    weight: 1.1
+    description: "垂直于道路中心线分布的裂缝，多由温缩或基层反射引起。"
+    maintenance: "建议及时清缝并灌注改性沥青密封胶，定期复查。"
+  2:
+    code: "D20"
+    en_name: "Alligator Crack"
+    zh_name: "龟裂"
+    display_name: "龟裂 (D20)"
+    color: "#F29900"
+    weight: 1.35
+    description: "相互交错成网状或鳄鱼皮状的裂缝群，表明路面基层承载力下降。"
+    maintenance: "建议开展结构性检测，必要时进行铣刨重铺或基层补强。"
+  3:
+    code: "D40"
+    en_name: "Potholes"
+    zh_name: "坑槽"
+    display_name: "坑槽 (D40)"
+    color: "#D96570"
+    weight: 1.6
+    description: "面层材料局部脱落形成的凹坑，直接影响行车安全与舒适度。"
+    maintenance: "高危病害！建议立即设置警示标志并安排应急冷补或热料修补。"
+
+# 可配置的病害严重度分级规则
+# 综合评分公式: score = (检测框占画面面积百分比 %) * 病害类型权重
+severity:
+  levels:
+    mild:
+      label: "轻微"
+      bg_color: "#E6F4EA"
+      text_color: "#137333"
+      border_color: "rgba(19, 115, 51, 0.16)"
+      max_score: 2.5
+      advice: "纳入日常巡检台账，持续跟踪发展趋势。"
+    moderate:
+      label: "中度"
+      bg_color: "#FEF7E0"
+      text_color: "#B06000"
+      border_color: "rgba(176, 96, 0, 0.18)"
+      max_score: 8.0
+      advice: "建议纳入近期养护计划，安排预防性修补。"
+    severe:
+      label: "严重"
+      bg_color: "#FCE8E6"
+      text_color: "#C5221F"
+      border_color: "rgba(197, 34, 31, 0.25)"
+      advice: "存在行车安全隐患，建议立即派遣养护人员现场处置并设置临时围挡！"
+  none_label: "无病害"
+  none_bg_color: "#F1F3F4"
+  none_text_color: "#5F6368"
+
+# 巡检元数据选项
+inspection_meta:
+  weather_options:
+    - "晴朗"
+    - "多云"
+    - "阴天"
+    - "小雨"
+    - "雨后湿滑"
+    - "薄雾"
+  default_road: "G104 京福线"
+  default_stake: "K128+500"

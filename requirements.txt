@@ -1,0 +1,28 @@
+# SmartRoad AI 依赖清单（适配 Windows + Python 3.10 + Conda 环境 road_yolo）
+# 注意：不再锁死需要源码编译的老版本包（如 av==10.0.0）
+
+# Web 前端框架
+streamlit>=1.28.0
+
+# 深度学习与视觉推理
+ultralytics>=8.0.201
+# GPU 版 PyTorch（CUDA 11.8，适配 RTX 40 系列显卡）
+# 纯 CPU 机器请改回 torch>=2.0.0 / torchvision>=0.15.1 并删除下面这行 --extra-index-url
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.0.0+cu118
+torchvision==0.15.1+cu118
+opencv-python>=4.8.0.74
+Pillow>=9.5.0
+numpy>=1.24.0,<2.0.0
+
+# 数据处理与配置解析
+pandas>=2.0.0
+PyYAML>=6.0.0
+
+# 数据可视化（优先使用 Plotly，缺失时自动回退至 Altair）
+plotly>=5.18.0,<6.0
+altair>=5.0.0
+
+# 可选：WebRTC 实时摄像头巡检
+streamlit-webrtc>=0.47.1
+av>=12.0.0

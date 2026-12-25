@@ -1,0 +1,11 @@
+[server]
+# 最大上传文件大小（MB）
+maxUploadSize = 1000
+
+[theme]
+base = "light"
+primaryColor = "#141413"
+backgroundColor = "#FAF9F7"
+secondaryBackgroundColor = "#F3F2EE"
+textColor = "#141413"
+font = "sans serif"

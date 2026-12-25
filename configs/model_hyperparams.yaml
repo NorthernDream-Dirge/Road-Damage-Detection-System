@@ -1,0 +1,48 @@
+# YOLOv8 模型结构与训练超参数配置（RDD2022 中国数据重训，对齐 D:\runs_rdd\RDD_China\args.yaml）
+
+model:
+  architecture: "YOLOv8s (Small)"
+  base_weights: "yolov8s.pt"
+  deployed_weights: "models/YOLOv8_Small_RDD.pt"
+  task: "detect"
+  input_size: 640
+  num_classes: 4
+  parameters_approx: "11.2M"
+  flops_approx: "28.6 GFLOPs"
+
+dataset:
+  name: "RDD2022 (China)"
+  source: "Crowdsensing-based Road Damage Detection Challenge 2022"
+  regions:
+    - "China_Drone"
+    - "China_MotorBike"
+  split:
+    train: 3861
+    val: 429
+  classes:
+    0: "纵向裂缝 (D00) / Longitudinal Crack"
+    1: "横向裂缝 (D10) / Transverse Crack"
+    2: "龟裂 (D20) / Alligator Crack"
+    3: "坑槽 (D40) / Potholes"
+
+training:
+  project: "runs/RDD_China"
+  experiment_name: "YOLOv8s_China_Finetune"
+  epochs: 80
+  patience: 20
+  batch_size: 16
+  imgsz: 640
+  optimizer: "auto"
+  lr0: 0.005
+  warmup_epochs: 5
+  cos_lr: true
+  mosaic: 1.0
+  close_mosaic: 10
+  workers: 0
+  seed: 1337
+  deterministic: true
+
+inference_defaults:
+  conf_threshold: 0.45
+  iou_threshold: 0.45
+  max_det: 300
